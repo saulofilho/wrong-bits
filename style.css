@@ -77,7 +77,7 @@ input[type=range]::-moz-range-thumb { width: 8px; height: 24px; border: 0; borde
 
 .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .key {
-  text-align: center; padding: 11px 4px; border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  position: relative; display: grid; place-content: center; text-align: center; padding: 11px 4px; border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap;
   background: linear-gradient(#e4e7e5, #a5aaa8); box-shadow: 0 2px 0 #6d7271, 0 3px 5px #0004;
 }
 .key:active { transform: translateY(2px); box-shadow: none; }

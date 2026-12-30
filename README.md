@@ -3,6 +3,12 @@
 A circuit-bent camera in the browser. Your photo is turned back into 12-bit sensor data, the switches
 cross the wires, and the camera rebuilds the colours without knowing that the numbers are wrong.
 
+![The back of a silver compact camera: a screen with a dusk scene in rainbow bands, nine labelled toggle switches and four wheels](docs/camera.jpg)
+
+The same scene with different switches up:
+
+![Nine versions of one scene: normal, rainbow bands, flat colour areas, slipped rows and columns of leaking charge](docs/switches.jpg)
+
 Run it with any static server: `python3 -m http.server 9663`
 
 - `sensor.js`: the simulated sensor, the faults and the colour rebuild
