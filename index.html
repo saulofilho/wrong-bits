@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRONG BITS: a circuit-bent camera</title>
+<meta name="description" content="Put your photo through a simulated camera sensor, then flip the switches that cross its wires.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23b9bcbb'/><circle cx='8' cy='8' r='5' fill='%23181a1a'/><path d='M5 8h6' stroke='%23ff5a1f' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="body">
+  <header>
+    <h1 class="tape">WRONG BITS</h1>
+    <p>12-bit CCD, rewired by hand</p>
+    <button id="shutter" class="shutter">Shutter<small>saves a PNG</small></button>
+  </header>
+
+  <section class="screen">
+    <canvas id="lcd" width="1100" height="825" role="img" aria-label="The photo as the camera sees it"></canvas>
+    <p id="say" role="status">Drop a photo here, or open one.</p>
+  </section>
+
+  <section class="panel" aria-label="Switches">
+    <button class="sw master" role="switch" data-sw="bend"><i></i><span class="tape">BEND</span><small>off = normal photo</small></button>
+
+    <fieldset>
+      <legend>Data lines</legend>
+      <button class="sw" role="switch" data-sw="open11"><i></i><span class="tape">D11 OPEN</span><small>top bit cut</small></button>
+      <button class="sw" role="switch" data-sw="open10"><i></i><span class="tape">D10 OPEN</span><small>next bit cut</small></button>
+      <button class="sw" role="switch" data-sw="invert"><i></i><span class="tape">D9 NOT</span><small>bit reversed</small></button>
+      <button class="sw" role="switch" data-sw="swapA"><i></i><span class="tape">D11 × D8</span><small>wires crossed</small></button>
+      <button class="sw" role="switch" data-sw="swapB"><i></i><span class="tape">D10 × D7</span><small>wires crossed</small></button>
+      <button class="sw" role="switch" data-sw="short"><i></i><span class="tape">D11 + D9</span><small>shorted</small></button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Clocks</legend>
+      <button class="sw" role="switch" data-sw="phase"><i></i><span class="tape">COLOUR</span><small>one pulse late</small></button>
+      <button class="sw" role="switch" data-sw="row"><i></i><span class="tape">ROW</span><small>lines slip</small></button>
+      <button class="sw" role="switch" data-sw="column"><i></i><span class="tape">COLUMN</span><small>charge leaks</small></button>
+    </fieldset>
+
+    <div class="dials">
+      <label>Exposure<input type="range" data-dial="gain" min="-2" max="2.5" step="0.01"></label>
+      <label>Bias<input type="range" data-dial="bias" min="0" max="0.6" step="0.005"></label>
+      <label>Leak<input type="range" data-dial="leak" min="0" max="1" step="0.01"></label>
+      <label>Colour<input type="range" data-dial="colour" min="0" max="3" step="0.01"></label>
+    </div>
+
+    <div class="keys">
+      <label class="key">Open photo<input id="file" type="file" accept="image/*"></label>
+      <button class="key" id="live">Use camera</button>
+      <button class="key" id="shake">Shake it</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
