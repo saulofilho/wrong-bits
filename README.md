@@ -9,6 +9,10 @@ The same scene with different switches up:
 
 ![Nine versions of one scene: normal, rainbow bands, flat colour areas, slipped rows and columns of leaking charge](docs/switches.jpg)
 
+## Install it
+
+WRONG BITS is an app: install it from the browser menu ("Install", or "Add to Home Screen" on a phone) and it opens in its own window, also without internet. `sw.js` lists the files it keeps; it is generated, and needs a rebuild when a file is added, renamed or removed.
+
 Run it with any static server: `python3 -m http.server 9663`
 
 - `sensor.js`: the simulated sensor, the faults and the colour rebuild
